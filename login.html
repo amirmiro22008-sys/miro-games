@@ -1,0 +1,15 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Luncher miro</title>
+<style>body{background:#070b14;color:#fff;font-family:sans-serif;text-align:center;padding:60px 20px}
+button,a{display:block;width:100%;box-sizing:border-box;margin:16px 0;padding:18px;border-radius:16px;border:2px solid #22e4ff;background:#121a2b;color:#fff;font-size:18px;text-decoration:none}</style>
+<h1>Luncher miro</h1><button id="b">تسجيل الدخول باستخدام Google</button><a id="back" hidden>العودة إلى اللانشر</a><p id="m"></p>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+const auth=getAuth(initializeApp({apiKey:"AIzaSyAvx_b3VltnCRDxXaXTzoow2_nvs5jDjQU",authDomain:"miro-lunchear.firebaseapp.com"}));
+const state=new URLSearchParams(location.search).get("state")||"";
+b.onclick=async()=>{try{const p=new GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});
+const r=await signInWithPopup(auth,p);const t=GoogleAuthProvider.credentialFromResult(r).idToken;
+back.href="miroluncher://auth#"+new URLSearchParams({state,id_token:t});back.hidden=false;b.hidden=true;location.href=back.href;
+}catch(e){m.textContent="فشل الدخول: "+e.code}};
+</script></html>
